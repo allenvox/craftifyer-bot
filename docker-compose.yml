@@ -1,0 +1,13 @@
+services:
+  craftifyer-bot:
+    build: .
+    container_name: craftifyer-bot
+    environment:
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
+    restart: unless-stopped
+    volumes:
+      - craftifyer-cache:/tmp/craftifyer-cache
+    shm_size: 2gb
+
+volumes:
+  craftifyer-cache:

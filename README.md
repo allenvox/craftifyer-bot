@@ -12,15 +12,46 @@ Telegram bot for finding and displaying Minecraft crafting recipes. Automaticall
 
 ## Requirements
 
-- Java 17+
-- Maven 3.6+
-- Chrome/Chromium (for Selenium WebDriver)
+- Java 17+ and Maven 3.6+ (for local build)
+- OR Docker and Docker Compose (recommended)
 - Telegram Bot Token from [@BotFather](https://t.me/BotFather)
 
 ## Installation
 
+### Using Docker (Recommended)
+
+Docker setup includes Chrome and all dependencies, ensuring platform-independent deployment.
+
 ```bash
-git clone https://github.com/yourusername/craftifyer-bot.git
+git clone https://github.com/allenvox/craftifyer-bot.git
+cd craftifyer-bot
+```
+
+Create `.env` file:
+```bash
+cp .env.example .env
+# Edit .env and add your TELEGRAM_BOT_TOKEN
+```
+
+Build and run:
+```bash
+docker compose up -d
+```
+
+View logs:
+```bash
+docker compose logs -f
+```
+
+Stop:
+```bash
+docker compose down
+```
+
+### Local Installation
+
+```bash
+git clone https://github.com/allenvox/craftifyer-bot.git
 cd craftifyer-bot
 mvn clean package
 ```

@@ -1,0 +1,12 @@
+target/
+.git/
+.gitignore
+.idea/
+*.iml
+*.log
+craftifyer-cache/
+.DS_Store
+README.md
+docker-compose.yml
+Dockerfile
+.dockerignore

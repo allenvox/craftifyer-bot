@@ -88,7 +88,7 @@ class WikiScraper {
             logger.error("Error getting recipe screenshot for $itemName", e)
             null
         } finally {
-            // WebDriver keeps open for reuse
+            // WebDriver is kept open for reuse
         }
     }
 

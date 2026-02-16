@@ -64,9 +64,15 @@ class CommandHandler(
         if (recipeFile != null && recipeFile.exists()) {
             sendPhoto(bot, chatId, itemName, recipeFile)
         } else {
+            val suggestions = recipeService.findSimilarItems(itemName, limit = 5)
+            val message = if (suggestions.isNotEmpty()) {
+                Messages.recipeNotFoundWithSuggestions(itemName, suggestions)
+            } else {
+                Messages.recipeNotFound(itemName)
+            }
             bot.sendMessage(
                 chatId = ChatId.fromId(chatId),
-                text = Messages.recipeNotFound(itemName)
+                text = message
             )
         }
     }
